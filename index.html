@@ -2,181 +2,963 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Edgard Castillo – Portfolio</title>
-  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edgard Castillo — Junior Software Developer & AI-assisted MVP Development</title>
+  <meta name="description" content="Portfolio of Edgard Castillo — Junior Software Developer focused on AI-assisted MVP development. Python, Vue.js, HTML/CSS." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23262626'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' fill='white' text-anchor='middle'%3Eec%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tipografía: Plus Jakarta Sans (geométrica y moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       Edgard Castillo — Portfolio
+       Dark minimalista · HTML5 + CSS3 puro (Flexbox & Grid)
+       ========================================================= */
+
+    /* ---------- 1. Variables y reset ---------- */
+    :root {
+      --bg: #0a0a0a;             /* fondo principal */
+      --surface: #161616;        /* tarjetas */
+      --surface-2: #1c1c1c;      /* tarjetas hover */
+      --surface-nav: #1a1a1a;    /* píldora del navbar */
+      --border: #2a2a2a;         /* bordes sutiles */
+      --border-strong: #3a3a3a;
+      --text: #ffffff;           /* títulos */
+      --muted: #a0a0a0;          /* párrafos / subtítulos */
+      --btn: #262626;            /* botones grafito */
+      --btn-hover: #333333;
+      --tag-bg: #1f1f1f;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --nav-h: 76px;
+      --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 12px); /* compensa el navbar sticky en anclas */
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--muted);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    ul[role="list"] { list-style: none; }
+
+    ::selection { background: var(--text); color: var(--bg); }
+
+    :focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.6);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---------- 2. Utilidades ---------- */
+    .container {
+      width: min(1160px, 92%);
+      margin-inline: auto;
+    }
+
+    .section { padding: 96px 0; }
+
+    .section__head {
+      max-width: 640px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .section__head--plain { margin-bottom: 48px; }
+
+    .section__eyebrow {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    .section__title {
+      color: var(--text);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section__subtitle { margin-top: 12px; }
+
+    /* Grids compartidos: 4 y 3 columnas → 2 (tablet) → 1 (móvil) */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    /* ---------- 3. Botones (grafito #262626, hover aclarado) ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 22px;
+      background: var(--btn);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font: 600 0.9rem/1 var(--font);
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn:hover { background: var(--btn-hover); border-color: var(--border-strong); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn--primary { padding: 15px 30px; font-size: 0.95rem; }
+    .btn__icon { width: 16px; height: 16px; }
+
+    /* ---------- 4. Skip link (accesibilidad) ---------- */
+    .skip-link {
+      position: absolute;
+      top: -48px; left: 16px;
+      z-index: 200;
+      background: var(--btn);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      color: var(--text);
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- 5. Navbar (3 columnas, space-between) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.82);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(42, 42, 42, 0.6);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: var(--nav-h);
+    }
+
+    /* Círculo de iniciales 40×40 */
+    .nav__logo {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      background: var(--btn);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .nav__logo:hover { background: var(--btn-hover); border-color: var(--border-strong); }
+
+    /* Píldora flotante central */
+    .nav__links {
+      display: flex;
+      gap: 2px;
+      background: var(--surface-nav);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 6px;
+    }
+
+    .nav__link {
+      position: relative;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+    .nav__link:hover { color: var(--text); }
+
+    /* Enlace activo: subrayado blanco sutil */
+    .nav__link.active { color: var(--text); }
+    .nav__link.active::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 3px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Derecha: iconos externos (GitHub, X) + CTA */
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav__icon { width: 38px; height: 38px; }
+
+    /* ---------- 6. Hero (grid 60 / 40) ---------- */
+    .hero { padding: 40px 0 96px; }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;   /* 60% / 40% */
+      align-items: center;
+      gap: clamp(32px, 5vw, 72px);
+      min-height: calc(100vh - var(--nav-h));
+      min-height: calc(100svh - var(--nav-h));
+    }
+
+    /* Saludo con el nombre — más grande y prominente */
+    .hero__greeting {
+      color: var(--text);
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .hero__title {
+      color: var(--text);
+      font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 14px 0 20px;
+    }
+
+    .hero__desc { max-width: 48ch; font-size: 1.02rem; }
+
+    .hero__actions { margin-top: 34px; }
+
+    /* Iconos sociales minimalistas */
+    .social { display: flex; gap: 12px; margin-top: 30px; }
+
+    .social__link {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      opacity: 0.85;
+      transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+    }
+    .social__link:hover {
+      background: var(--btn);
+      border-color: var(--border-strong);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+    .social__link svg { width: 20px; height: 20px; }
+
+    /* Retrato: escala de grises + fundido hacia el fondo negro */
+    .hero__photo {
+      width: min(420px, 100%);
+      aspect-ratio: 4 / 5;
+      justify-self: center;
+      -webkit-mask-image: radial-gradient(120% 105% at 50% 42%, #000 52%, transparent 80%);
+              mask-image: radial-gradient(120% 105% at 50% 42%, #000 52%, transparent 80%);
+    }
+    .hero__photo svg { width: 100%; height: 100%; }
+
+    /* Si sustituyes el SVG por una foto real, estas reglas la preparan: */
+    .hero__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+    }
+
+    /* ---------- 7. Tarjetas (base común) ---------- */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .card__title {
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card__text { font-size: 0.92rem; }
+
+    /* Etiquetas tipo píldora (usadas en Projects) */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .tag:hover { color: var(--text); border-color: var(--border-strong); }
+
+    /* ---------- 8. About Me ---------- */
+    .about__lead {
+      max-width: 800px;
+      margin: 20px auto 0;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .about__link-row { margin-top: 26px; text-align: center; }
+
+    .about__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border-strong);
+      transition: border-color 0.25s ease;
+    }
+    .about__link:hover { border-color: var(--text); }
+    .about__link svg { width: 16px; height: 16px; }
+
+    /* My Approach (frases derivadas de la bio) */
+    .approach { margin-top: 72px; }
+
+    .approach__title {
+      color: var(--text);
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 28px;
+    }
+
+    .approach__card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+    }
+
+    /* Cuadrado blanco con número negro */
+    .approach__num {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .approach__text {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* ---------- 9. Projects ---------- */
+    .project__eyebrow {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .card__meta {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .card__link {
+      flex: 0 0 auto;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--border-strong);
+      transition: border-color 0.25s ease;
+    }
+    .card__link:hover { border-color: var(--text); }
+
+    /* ---------- 10. Technologies (logo + nombre) ---------- */
+    .tech-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tech {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .tech:hover { background: var(--btn); border-color: var(--border-strong); }
+
+    /* Logos de Simple Icons (negros) → invertidos a blanco */
+    .tech img {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      filter: invert(1);
+    }
+
+    /* ---------- 11. Contact (footer) ---------- */
+    .footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding: 88px 0 36px;
+      text-align: center;
+    }
+
+    .footer__title {
+      color: var(--text);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .footer__text {
+      max-width: 460px;
+      margin: 14px auto 30px;
+    }
+
+    .footer__cards { margin-top: 44px; }
+
+    /* Tarjetas de contacto clicables */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .contact-card__icon {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+    }
+    .contact-card__icon svg { width: 20px; height: 20px; }
+
+    .contact-card__body { min-width: 0; }
+
+    .contact-card__platform {
+      display: block;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .contact-card__handle {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .contact-card__arrow {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      margin-left: auto;
+      color: var(--muted);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+    .contact-card:hover .contact-card__arrow {
+      color: var(--text);
+      transform: translate(2px, -2px);
+    }
+
+    .footer__meta {
+      margin-top: 56px;
+      font-size: 0.8rem;
+      color: #6e6e6e;
+    }
+
+    /* ---------- 12. Media Queries (responsivo) ---------- */
+
+    /* Tablet horizontal: grids de 4 y 3 → 2 columnas */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Tablet vertical: el hero pasa a 1 columna */
+    @media (max-width: 900px) {
+      .hero { padding: 24px 0 80px; }
+      .hero__grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 48px;
+      }
+      .hero__photo { width: min(360px, 80%); }
+    }
+
+    /* Móvil: sin JS se oculta la píldora (quedan logo, iconos y CTA) */
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+    }
+
+    /* Móvil pequeño: todo a 1 columna */
+    @media (max-width: 640px) {
+      .grid-4,
+      .grid-3 { grid-template-columns: 1fr; }
+
+      .section { padding: 72px 0; }
+
+      .hero__photo { width: min(320px, 100%); }
+      .nav__cta { padding: 9px 16px; }
+    }
+
+    /* Accesibilidad: respetar preferencias de movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header class="navbar">
-  <div class="logo">Edgard Castillo</div>
-  <nav>
-    <a class="active" href="#">Home</a>
-    <a href="https://github.com/wh1te-fox">GitHub</a>
-    <a href="https://x.com/ar_xc001">X/Twiter</a>
-    <button onclick="location.href='https://t.me/Ar_xc001'" class="btn-outline">Contact me</button>
-  </nav>
-</header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<section class="hero">
-  <div class="hero-text">
-    <h1>Edgard Castillo<br>Junior Developer</h1>
-    <p>
-      Junior Software Developer & AI-assisted MVP development
-    </p>
-    <button onclick="location.href='https://t.me/Ar_xc001'" class="btn-primary">Contact me</button>
-  </div>
+  <!-- ============ A. NAVBAR ============ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <!-- Izquierda: círculo con iniciales -->
+      <a href="#home" class="nav__logo" aria-label="Home — ec">ec</a>
 
-  <div class="hero-image">
-    <img src="img/IMG_20260114_160942_361.webp" alt="Profile">
-  </div>
-</section>
-
-<section class="about">
-  <div class="about-container">
-    <div class="about-text">
-      <h2>About Me</h2>
-      <p>
-        I am a software developer interested in creating applications and tools that solve specific problems. I enjoy exploring new technologies, experimenting with ideas, and learning by building my own projects.
-        I find satisfaction in the process of turning an idea into something functional—from initial planning and implementation to the refinements that emerge throughout development. I am also interested in automation and finding ways to simplify tasks through code.
-        Currently, I am focused on further strengthening my technical skills, broadening my experience, and building projects that reflect my growth as a developer.
-        This portfolio showcases some of my work, the technologies I experiment with, and the knowledge I have gained along the way.
-      </p>
-      <button onclick="location.href='https://www.linkedin.com/in/edgard-castillo-a97b3633b/'" class="btn-outline" >LinkedIn profile</button>
-    </div>
-  </div>
-</section>
-
-<section class="projects">
-  <h2>Projects</h2>
-
-  <div class="projects-grid">
-
-    <!-- Dagent -->
-    <article class="project-card">
-      <div class="project-header">
-        <span class="project-lang">Python</span>
-        <a href="https://github.com/wh1te-fox/Dagent" target="_blank" rel="noopener" class="project-link" aria-label="See Dagent on GitHub">
-          <i class="bx bxl-github"></i>
-        </a>
-      </div>
-      <h3>Dagent</h3>
-      <p>Customer and sales management system developed in Python. It allows you to register clients, manage transactions, and store information in a database using a modular architecture.</p>
-      <div class="project-tags">
-        <span>Python</span>
-        <span>SQLite</span>
-        <span>CRUD</span>
-        <span>Database</span>
-      </div>
-    </article>
-
-    <!-- MiTurno -->
-    <article class="project-card">
-      <div class="project-header">
-        <span class="project-lang">Vue.js</span>
-        <a href="https://github.com/wh1te-fox/MiTurno" target="_blank" rel="noopener" class="project-link" aria-label="View MiTurno on GitHub">
-          <i class="bx bxl-github"></i>
-        </a>
-      </div>
-      <h3>MyShift</h3>
-      <p>Web application for managing medical appointments and patient registration, designed to optimize care in public hospitals through a modern interface and efficient workflow.</p>
-      <div class="project-tags">
-        <span>Vue.js</span>
-        <span>JavaScript</span>
-        <span>HTML</span>
-        <span>Healthcare</span>
-      </div>
-    </article>
-
-    <!-- Portfolio -->
-    <article class="project-card">
-      <div class="project-header">
-        <span class="project-lang">HTML/CSS</span>
-        <a href="https://github.com/wh1te-fox/portafolio.github.io" target="_blank" rel="noopener" class="project-link" aria-label="View Portfolio on GitHub">
-          <i class="bx bxl-github"></i>
-        </a>
-      </div>
-      <h3>Personal Portfolio</h3>
-      <p>Personal portfolio developed to showcase projects, skills, and professional experience with a modern, responsive design optimized for GitHub Pages.</p>
-      <div class="project-tags">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>Responsive</span>
-        <span>GitHub Pages</span>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-
-<section class="skills">
-  <h2>Technologies I use</h2>
-
-  <div class="skills-grid">
-    <div class="skill-card">
-      <img src="img/tech/python-logo.webp" alt="Python">
-      <span>Python</span>
-    </div>
-
-    <div class="skill-card">
-      <img src="img/tech/git-log.webp" alt="Git">
-      <span>Git</span>
-    </div>
-
-    <div class="skill-card">
-      <img src="img/tech/css-logo.webp" alt="CSS">
-      <span>CSS</span>
-    </div>
-
-    <div class="skill-card">
-      <img src="img/tech/html-logo.webp" alt="HTML">
-      <span>HTML</span>
-    </div>
-
-    <div class="skill-card">
-      <img src="img/tech/figma-logo.webp" alt="Figma">
-      <span>Figma</span>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-col">
-      <h4>Contact</h4>
-      <ul>
-        <li>
-            <a href="https://www.linkedin.com/in/edgard-castillo-a97b3633b/" target="_blank" rel="noopener">
-              <i class="bx bxl-linkedin icon"></i>
-              Edgard Castillo — LinkedIn
-          </a>
-        </li>
-        <li>
-          <a href="https://t.me/Ar_xc001" target="_blank" rel="noopener">
-            <i class="bx bxl-telegram icon"></i>
-            @Ar_xc001 — Telegram
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/wh1te-fox" target="_blank" rel="noopener">
-            <i class="bx bxl-github icon"></i>
-            wh1te-fox — GitHub
-          </a>
-        </li>
-        <li>
-          <a href="https://x.com/ar_xc001" target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502
-              11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 
-              4.126H5.117z"/></svg>
-            @ar_xc001 — X/Twitter
-          </a>
-        </li>
+      <!-- Centro: píldora de navegación (secciones reales) -->
+      <ul class="nav__links" role="list">
+        <li><a href="#home" class="nav__link active" aria-current="page">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#technologies" class="nav__link">Technologies</a></li>
       </ul>
+
+      <!-- Derecha: GitHub + X/Twitter (iconos) + Contact me -->
+      <div class="nav__actions">
+        <a class="social__link nav__icon" href="https://github.com/wh1te-fox" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+        </a>
+        <a class="social__link nav__icon" href="https://x.com/ar_xc001" target="_blank" rel="noopener" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+          </svg>
+        </a>
+        <a href="#contact" class="btn nav__cta">Contact me</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ B. HERO ============ -->
+    <section id="home" class="hero">
+      <div class="container hero__grid">
+
+        <div class="hero__content">
+          <p class="hero__greeting">I am Edgard Castillo</p>
+          <h1 class="hero__title">Junior Software<br />Developer</h1>
+          <p class="hero__desc">
+            AI-assisted MVP development: I build applications and tools that solve
+            specific problems — from initial planning and implementation to the
+            refinements that emerge throughout development.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary">Contact me</a>
+          </div>
+
+          <!-- Iconos sociales minimalistas -->
+          <ul class="social" role="list" aria-label="Social profiles">
+            <li>
+              <!-- [TODO] URL real de tu LinkedIn -->
+              <a class="social__link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.126 2.062 2.062 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="social__link" href="https://t.me/Ar_xc001" target="_blank" rel="noopener" aria-label="Telegram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-11 11" /><path d="M22 2 15 22l-4-9-9-4Z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="social__link" href="https://github.com/wh1te-fox" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="social__link" href="https://x.com/ar_xc001" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Derecha: retrato en escala de grises con fundido al fondo negro.
+             [TODO] Sustituye el SVG por tu foto real:
+             <img src="assets/profile.jpg" alt="Retrato en blanco y negro de Edgard Castillo" />
+             (los estilos ya aplican grayscale + máscara de fundido a .hero__photo img) -->
+        <div class="hero__photo" role="img" aria-label="Minimal black and white portrait illustration">
+          <svg class="portrait" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#232323" />
+                <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="grad-head" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#484848" />
+                <stop offset="100%" stop-color="#2b2b2b" />
+              </linearGradient>
+              <linearGradient id="grad-body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#383838" />
+                <stop offset="100%" stop-color="#1a1a1a" />
+              </linearGradient>
+            </defs>
+            <circle cx="200" cy="180" r="170" fill="url(#glow)" />
+            <path d="M200 330c-76 0-130 52-136 130h272c-6-78-60-130-136-130Z" fill="url(#grad-body)" />
+            <path d="M177 246h46v74c0 13-10 24-23 24s-23-11-23-24v-74Z" fill="#303030" />
+            <ellipse cx="200" cy="182" rx="80" ry="96" fill="url(#grad-head)" />
+            <ellipse cx="176" cy="138" rx="42" ry="52" fill="#ffffff" opacity="0.05" />
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ME ============ -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section__head section__head--plain">
+          <p class="section__eyebrow">Profile</p>
+          <h2 class="section__title">About Me</h2>
+          <p class="about__lead">
+            I'm a junior software developer focused on building applications and
+            tools that solve real problems. I enjoy exploring new technologies,
+            learning by building my own projects, and finding ways to automate
+            and simplify everyday tasks through code.
+          </p>
+          <div class="about__link-row">
+            <!-- [TODO] URL real de tu LinkedIn -->
+            <a class="about__link" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.126 2.062 2.062 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+              </svg>
+              LinkedIn profile
+            </a>
+          </div>
+        </header>
+
+        <!-- My Approach (frases derivadas de la bio) -->
+        <div class="approach">
+          <h3 class="approach__title">My Approach</h3>
+          <div class="grid-3">
+            <article class="card approach__card">
+              <span class="approach__num" aria-hidden="true">01</span>
+              <p class="approach__text">Start from a real problem</p>
+            </article>
+            <article class="card approach__card">
+              <span class="approach__num" aria-hidden="true">02</span>
+              <p class="approach__text">Learn by building</p>
+            </article>
+            <article class="card approach__card">
+              <span class="approach__num" aria-hidden="true">03</span>
+              <p class="approach__text">Automate &amp; simplify</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section__head">
+          <h2 class="section__title">Projects</h2>
+          <p class="section__subtitle">Things I have designed, built and shipped.</p>
+        </header>
+
+        <div class="grid-3">
+          <!-- [TODO] apunta el enlace al repo real de cada proyecto -->
+          <article class="card">
+            <p class="project__eyebrow">Python</p>
+            <h3 class="card__title">Dagent</h3>
+            <p class="card__text">Customer and sales management system developed in Python. It allows you to register clients, manage transactions, and store information in a database using a modular architecture.</p>
+            <div class="card__meta">
+              <ul class="tags" role="list">
+                <li class="tag">Python</li>
+                <li class="tag">SQLite</li>
+                <li class="tag">CRUD</li>
+                <li class="tag">Database</li>
+              </ul>
+              <a class="card__link" href="https://github.com/wh1te-fox" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="project__eyebrow">Vue.js</p>
+            <h3 class="card__title">MyShift</h3>
+            <p class="card__text">Web application for managing medical appointments and patient registration, designed to optimize care in public hospitals through a modern interface and efficient workflow.</p>
+            <div class="card__meta">
+              <ul class="tags" role="list">
+                <li class="tag">Vue.js</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">HTML</li>
+                <li class="tag">Healthcare</li>
+              </ul>
+              <a class="card__link" href="https://github.com/wh1te-fox" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="project__eyebrow">HTML/CSS</p>
+            <h3 class="card__title">Personal Portfolio</h3>
+            <p class="card__text">Personal portfolio developed to showcase projects, skills, and professional experience with a modern, responsive design optimized for GitHub Pages.</p>
+            <div class="card__meta">
+              <ul class="tags" role="list">
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">Responsive</li>
+                <li class="tag">GitHub Pages</li>
+              </ul>
+              <a class="card__link" href="https://github.com/wh1te-fox" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECHNOLOGIES ============ -->
+    <section id="technologies" class="section">
+      <div class="container">
+        <header class="section__head">
+          <h2 class="section__title">Technologies I use</h2>
+          <p class="section__subtitle">The tools and technologies behind my projects.</p>
+        </header>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="card__title">Languages &amp; Web</h3>
+            <ul class="tech-list" role="list">
+              <li class="tech">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/python.svg" alt="" width="22" height="22" loading="lazy" />
+                Python
+              </li>
+              <li class="tech">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/html5.svg" alt="" width="22" height="22" loading="lazy" />
+                HTML
+              </li>
+              <li class="tech">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/css3.svg" alt="" width="22" height="22" loading="lazy" />
+                CSS
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">Tools &amp; Design</h3>
+            <ul class="tech-list" role="list">
+              <li class="tech">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/git.svg" alt="" width="22" height="22" loading="lazy" />
+                Git
+              </li>
+              <li class="tech">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/figma.svg" alt="" width="22" height="22" loading="lazy" />
+                Figma
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">Also exploring</h3>
+            <ul class="tech-list" role="list">
+              <li class="tech">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/vuedotjs.svg" alt="" width="22" height="22" loading="lazy" />
+                Vue.js
+              </li>
+              <li class="tech">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/sqlite.svg" alt="" width="22" height="22" loading="lazy" />
+                SQLite
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ CONTACT (footer) ============ -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <header class="section__head section__head--plain">
+        <h2 class="footer__title">Contact</h2>
+        <p class="footer__text">Have a project or an idea in mind? My inbox is always open — let's talk.</p>
+      </header>
+
+      <!-- Botón de correo electrónico -->
+      <div class="footer__cta">
+        <!-- [TODO] reemplaza por tu correo electrónico real -->
+        <a class="btn btn--primary" href="mailto:edgard.castillo@example.com">
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" /><path d="m3 7 9 6 9-6" />
+          </svg>
+          edgard.castillo@example.com
+        </a>
+      </div>
+
+      <div class="grid-4 footer__cards">
+        <!-- [TODO] URL real de tu LinkedIn -->
+        <a class="card contact-card" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.126 2.062 2.062 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+            </svg>
+          </span>
+          <span class="contact-card__body">
+            <span class="contact-card__platform">LinkedIn</span>
+            <span class="contact-card__handle">Edgard Castillo</span>
+          </span>
+          <svg class="contact-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+          </svg>
+        </a>
+
+        <a class="card contact-card" href="https://t.me/Ar_xc001" target="_blank" rel="noopener">
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m22 2-11 11" /><path d="M22 2 15 22l-4-9-9-4Z" />
+            </svg>
+          </span>
+          <span class="contact-card__body">
+            <span class="contact-card__platform">Telegram</span>
+            <span class="contact-card__handle">@Ar_xc001</span>
+          </span>
+          <svg class="contact-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+          </svg>
+        </a>
+
+        <a class="card contact-card" href="https://github.com/wh1te-fox" target="_blank" rel="noopener">
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+          </span>
+          <span class="contact-card__body">
+            <span class="contact-card__platform">GitHub</span>
+            <span class="contact-card__handle">wh1te-fox</span>
+          </span>
+          <svg class="contact-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+          </svg>
+        </a>
+
+        <a class="card contact-card" href="https://x.com/ar_xc001" target="_blank" rel="noopener">
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+            </svg>
+          </span>
+          <span class="contact-card__body">
+            <span class="contact-card__platform">X / Twitter</span>
+            <span class="contact-card__handle">@ar_xc001</span>
+          </span>
+          <svg class="contact-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+
+      <p class="footer__meta">© 2025 Edgard Castillo · Built with plain HTML &amp; CSS</p>
     </div>
-  </div>
-</footer>
+  </footer>
 
 </body>
 </html>
