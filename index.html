@@ -234,6 +234,47 @@
 
     .nav__icon { width: 38px; height: 38px; }
 
+    /* Language switcher (floating, outside the navbar) */
+    .lang-switch {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 150;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: rgba(22, 22, 22, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (max-width: 640px) {
+      .lang-switch { right: 12px; bottom: 12px; }
+    }
+
+    .lang-switch__btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: 700 0.72rem/1 var(--font);
+      letter-spacing: 0.05em;
+      padding: 7px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-switch__btn:hover { color: var(--text); }
+
+    .lang-switch__btn.is-active {
+      background: var(--btn);
+      color: var(--text);
+    }
+
     /* ---------- 6. Hero (grid 60 / 40) ---------- */
     .hero { padding: 40px 0 96px; }
 
@@ -555,7 +596,55 @@
       color: #6e6e6e;
     }
 
-    /* ---------- 12. Media Queries (responsivo) ---------- */
+    /* ---------- 12. Experience ---------- */
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .experience-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .experience-role {
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .experience-period {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .experience-org {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .experience-item ul {
+      list-style: disc;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .experience-item li { margin-bottom: 6px; }
+    .experience-item li:last-child { margin-bottom: 0; }
+
+    /* ---------- 13. Media Queries ---------- */
 
     /* Tablet horizontal: grids de 4 y 3 → 2 columnas */
     @media (max-width: 1024px) {
@@ -602,7 +691,7 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- ============ A. NAVBAR ============ -->
   <header class="site-header">
@@ -614,10 +703,11 @@
 
       <!-- Centro: píldora de navegación (secciones reales) -->
       <ul class="nav__links" role="list">
-        <li><a href="#home" class="nav__link active" aria-current="page">Home</a></li>
-        <li><a href="#about" class="nav__link">About</a></li>
-        <li><a href="#projects" class="nav__link">Projects</a></li>
-        <li><a href="#technologies" class="nav__link">Technologies</a></li>
+        <li><a href="#home" class="nav__link active" aria-current="page" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" class="nav__link" data-i18n="nav.about">About</a></li>
+        <li><a href="#experience" class="nav__link" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#projects" class="nav__link" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#technologies" class="nav__link" data-i18n="nav.technologies">Technologies</a></li>
       </ul>
 
       <!-- Derecha: GitHub + X/Twitter (iconos) + Contact me -->
@@ -632,7 +722,7 @@
             <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
           </svg>
         </a>
-        <a href="#contact" class="btn nav__cta">Contact me</a>
+        <a href="#contact" class="btn nav__cta" data-i18n="nav.contact">Contact me</a>
       </div>
     </nav>
   </header>
@@ -644,16 +734,16 @@
       <div class="container hero__grid">
 
         <div class="hero__content">
-          <p class="hero__greeting">I am Edgard Castillo</p>
-          <h1 class="hero__title">Junior Software<br />Developer</h1>
-          <p class="hero__desc">
+          <p class="hero__greeting" data-i18n="hero.greeting">I am Edgard Castillo</p>
+          <h1 class="hero__title" data-i18n="hero.title">Junior Software<br />Developer</h1>
+          <p class="hero__desc" data-i18n="hero.desc">
             AI-assisted MVP development: I build applications and tools that solve
             specific problems — from initial planning and implementation to the
             refinements that emerge throughout development.
           </p>
 
           <div class="hero__actions">
-            <a href="#contact" class="btn btn--primary">Contact me</a>
+            <a href="#contact" class="btn btn--primary" data-i18n="nav.contact">Contact me</a>
           </div>
 
           <!-- Iconos sociales minimalistas -->
@@ -696,9 +786,9 @@
     <section id="about" class="section">
       <div class="container">
         <header class="section__head section__head--plain">
-          <p class="section__eyebrow">Profile</p>
-          <h2 class="section__title">About Me</h2>
-          <p class="about__lead">
+          <p class="section__eyebrow" data-i18n="about.eyebrow">Profile</p>
+          <h2 class="section__title" data-i18n="about.title">About Me</h2>
+          <p class="about__lead" data-i18n="about.lead">
             I'm a junior software developer focused on building applications and
             tools that solve real problems. I enjoy exploring new technologies,
             learning by building my own projects, and finding ways to automate
@@ -709,28 +799,89 @@
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.126 2.062 2.062 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
               </svg>
-              LinkedIn profile
+              <span data-i18n="about.linkedin">LinkedIn profile</span>
             </a>
           </div>
         </header>
 
         <!-- My Approach (frases derivadas de la bio) -->
         <div class="approach">
-          <h3 class="approach__title">My Approach</h3>
+          <h3 class="approach__title" data-i18n="about.approach">My Approach</h3>
           <div class="grid-3">
             <article class="card approach__card">
               <span class="approach__num" aria-hidden="true">01</span>
-              <p class="approach__text">Start from a real problem</p>
+              <p class="approach__text" data-i18n="approach.1">Start from a real problem</p>
             </article>
             <article class="card approach__card">
               <span class="approach__num" aria-hidden="true">02</span>
-              <p class="approach__text">Learn by building</p>
+              <p class="approach__text" data-i18n="approach.2">Learn by building</p>
             </article>
             <article class="card approach__card">
               <span class="approach__num" aria-hidden="true">03</span>
-              <p class="approach__text">Automate &amp; simplify</p>
+              <p class="approach__text" data-i18n="approach.3">Automate &amp; simplify</p>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__eyebrow" data-i18n="exp.eyebrow">Career</p>
+          <h2 class="section__title" data-i18n="exp.title">Experience</h2>
+          <p class="section__subtitle" data-i18n="exp.subtitle">A track record of building real products, from idea to deployment.</p>
+        </header>
+
+        <div class="experience-list">
+          <article class="card experience-item">
+            <div class="experience-head">
+              <h3 class="experience-role" data-i18n="exp.1.role">Desktop App Developer — Dagent</h3>
+              <span class="experience-period" data-i18n="exp.1.period">2025 — Present</span>
+            </div>
+            <p class="experience-org" data-i18n="exp.1.org">Customer and sales management system</p>
+            <ul>
+              <li data-i18n="exp.1.b1">Developed a cross-platform desktop app with Python, Flet and SQLite.</li>
+              <li data-i18n="exp.1.b2">Modeled customers, transactions and a product catalog with a modular architecture.</li>
+            </ul>
+          </article>
+
+          <article class="card experience-item">
+            <div class="experience-head">
+              <h3 class="experience-role" data-i18n="exp.2.role">Full-Stack Developer — MiTurno</h3>
+              <span class="experience-period" data-i18n="exp.2.period">2025 — Present</span>
+            </div>
+            <p class="experience-org" data-i18n="exp.2.org">Patient and appointment management for public hospitals</p>
+            <ul>
+              <li data-i18n="exp.2.b1">Built role-based access control (JWT + Argon2id) for admins, receptionists, doctors and patients.</li>
+              <li data-i18n="exp.2.b2">Implemented scheduling, availability checks, cancellations and rescheduling with state history.</li>
+              <li data-i18n="exp.2.b3">Stack: Vue 3, TypeScript, Tailwind CSS, NestJS, Prisma, PostgreSQL 16, Docker.</li>
+            </ul>
+          </article>
+
+          <article class="card experience-item">
+            <div class="experience-head">
+              <h3 class="experience-role" data-i18n="exp.3.role">Mobile Developer — TAT</h3>
+              <span class="experience-period" data-i18n="exp.3.period">2026</span>
+            </div>
+            <p class="experience-org" data-i18n="exp.3.org">Hackathon Nicaragua 2026 · Sustainable tourism app</p>
+            <ul>
+              <li data-i18n="exp.3.b1">Built a React Native app for sustainable tourism in Nicaragua as part of Hackathon Nicaragua 2026.</li>
+            </ul>
+          </article>
+
+          <article class="card experience-item">
+            <div class="experience-head">
+              <h3 class="experience-role" data-i18n="exp.4.role">Automation Developer — Smart Backup</h3>
+              <span class="experience-period" data-i18n="exp.4.period">2026 — Present</span>
+            </div>
+            <p class="experience-org" data-i18n="exp.4.org">Python CLI automation · Backup tooling</p>
+            <ul>
+              <li data-i18n="exp.4.b1">Maintained and improved a Python CLI backup tool using rsync.</li>
+              <li data-i18n="exp.4.b2">Automated incremental backups to simplify routine data protection.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -739,21 +890,21 @@
     <section id="projects" class="section">
       <div class="container">
         <header class="section__head">
-          <h2 class="section__title">Projects</h2>
-          <p class="section__subtitle">Things I have designed, built and shipped.</p>
+          <h2 class="section__title" data-i18n="projects.title">Projects</h2>
+          <p class="section__subtitle" data-i18n="projects.subtitle">Things I have designed, built and shipped.</p>
         </header>
 
         <div class="grid-3">
           <article class="card">
             <p class="project__eyebrow">Python</p>
             <h3 class="card__title">Dagent</h3>
-            <p class="card__text">Customer and sales management system developed in Python. It allows you to register clients, manage transactions, and store information in a database using a modular architecture.</p>
+            <p class="card__text" data-i18n="proj.dagent.desc">Customer and sales management system developed in Python. It allows you to register clients, manage transactions, and store information in a database using a modular architecture.</p>
             <div class="card__meta">
               <ul class="tags" role="list">
                 <li class="tag">Python</li>
                 <li class="tag">SQLite</li>
                 <li class="tag">CRUD</li>
-                <li class="tag">Database</li>
+                <li class="tag" data-i18n="proj.tag.database">Database</li>
               </ul>
               <a class="card__link" href="https://github.com/wh1te-fox/Dagent" data-link="dagent" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
@@ -761,14 +912,14 @@
 
           <article class="card">
             <p class="project__eyebrow">Vue.js</p>
-            <h3 class="card__title">MyShift</h3>
-            <p class="card__text">Web application for managing medical appointments and patient registration, designed to optimize care in public hospitals through a modern interface and efficient workflow.</p>
+            <h3 class="card__title" data-i18n="proj.miturno.title">MyShift</h3>
+            <p class="card__text" data-i18n="proj.miturno.desc">Web application for managing medical appointments and patient registration, designed to optimize care in public hospitals through a modern interface and efficient workflow.</p>
             <div class="card__meta">
               <ul class="tags" role="list">
                 <li class="tag">Vue.js</li>
                 <li class="tag">JavaScript</li>
                 <li class="tag">HTML</li>
-                <li class="tag">Healthcare</li>
+                <li class="tag" data-i18n="proj.tag.healthcare">Healthcare</li>
               </ul>
               <a class="card__link" href="https://github.com/wh1te-fox/MiTurno" data-link="miturno" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
@@ -776,13 +927,13 @@
 
           <article class="card">
             <p class="project__eyebrow">HTML/CSS</p>
-            <h3 class="card__title">Personal Portfolio</h3>
-            <p class="card__text">Personal portfolio developed to showcase projects, skills, and professional experience with a modern, responsive design optimized for GitHub Pages.</p>
+            <h3 class="card__title" data-i18n="proj.portfolio.title">Personal Portfolio</h3>
+            <p class="card__text" data-i18n="proj.portfolio.desc">Personal portfolio developed to showcase projects, skills, and professional experience with a modern, responsive design optimized for GitHub Pages.</p>
             <div class="card__meta">
               <ul class="tags" role="list">
                 <li class="tag">HTML</li>
                 <li class="tag">CSS</li>
-                <li class="tag">Responsive</li>
+                <li class="tag" data-i18n="proj.tag.responsive">Responsive</li>
                 <li class="tag">GitHub Pages</li>
               </ul>
               <a class="card__link" href="https://github.com/wh1te-fox/portafolio.github.io" data-link="portfolio" target="_blank" rel="noopener">GitHub ↗</a>
@@ -796,13 +947,13 @@
     <section id="technologies" class="section">
       <div class="container">
         <header class="section__head">
-          <h2 class="section__title">Technologies I use</h2>
-          <p class="section__subtitle">The tools and technologies behind my projects.</p>
+          <h2 class="section__title" data-i18n="tech.title">Technologies I use</h2>
+          <p class="section__subtitle" data-i18n="tech.subtitle">The tools and technologies behind my projects.</p>
         </header>
 
         <div class="grid-3">
           <article class="card">
-            <h3 class="card__title">Languages &amp; Frameworks</h3>
+            <h3 class="card__title" data-i18n="tech.languages">Languages &amp; Frameworks</h3>
             <ul class="tech-list" role="list">
               <li class="tech">
                 <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/python.svg" alt="" width="22" height="22" loading="lazy" />
@@ -820,7 +971,7 @@
           </article>
 
           <article class="card">
-            <h3 class="card__title">Tools &amp; Design</h3>
+            <h3 class="card__title" data-i18n="tech.tools">Tools &amp; Design</h3>
             <ul class="tech-list" role="list">
               <li class="tech">
                 <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/git.svg" alt="" width="22" height="22" loading="lazy" />
@@ -838,7 +989,7 @@
           </article>
 
           <article class="card">
-            <h3 class="card__title">Environment</h3>
+            <h3 class="card__title" data-i18n="tech.environment">Environment</h3>
             <ul class="tech-list" role="list">
               <li class="tech">
                 <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/linux.svg" alt="" width="22" height="22" loading="lazy" />
@@ -864,8 +1015,8 @@
   <footer id="contact" class="footer">
     <div class="container">
       <header class="section__head section__head--plain">
-        <h2 class="footer__title">Contact</h2>
-        <p class="footer__text">Have a project or an idea in mind? My inbox is always open — let's talk.</p>
+        <h2 class="footer__title" data-i18n="contact.title">Contact</h2>
+        <p class="footer__text" data-i18n="contact.text">Have a project or an idea in mind? My inbox is always open — let's talk.</p>
       </header>
 
       <div class="grid-4 footer__cards">
@@ -930,12 +1081,18 @@
         </a>
       </div>
 
-      <p class="footer__meta">© 2025 Edgard Castillo · Built with plain HTML &amp; CSS</p>
+      <p class="footer__meta" data-i18n="footer.meta">© 2025 Edgard Castillo · Built with plain HTML &amp; CSS</p>
     </div>
   </footer>
 
+  <!-- Language switcher -->
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" class="lang-switch__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-switch__btn" data-lang="es" aria-pressed="false">ES</button>
+  </div>
+
   <script>
-    /* Importa los enlaces externos desde links.json */
+    /* Load external links from links.json */
     fetch('links.json')
       .then((res) => res.json())
       .then((links) => {
@@ -944,7 +1101,165 @@
           if (url) el.setAttribute('href', url);
         });
       })
-      .catch((err) => console.warn('No se pudo cargar links.json:', err));
+      .catch((err) => console.warn('Could not load links.json:', err));
+
+    /* Language switcher (English by default) — dictionary inlined so it works offline */
+    const translations = {
+      "en": {
+        "meta.title": "Edgard Castillo — Junior Software Developer & AI-assisted MVP Development",
+        "meta.description": "Portfolio of Edgard Castillo — Junior Software Developer focused on AI-assisted MVP development. Python, Vue.js, HTML/CSS.",
+        "skip": "Skip to content",
+        "nav.home": "Home",
+        "nav.about": "About",
+        "nav.experience": "Experience",
+        "nav.projects": "Projects",
+        "nav.technologies": "Technologies",
+        "nav.contact": "Contact me",
+        "hero.greeting": "I am Edgard Castillo",
+        "hero.title": "Junior Software<br />Developer",
+        "hero.desc": "AI-assisted MVP development: I build applications and tools that solve specific problems — from initial planning and implementation to the refinements that emerge throughout development.",
+        "about.eyebrow": "Profile",
+        "about.title": "About Me",
+        "about.lead": "I'm a junior software developer focused on building applications and tools that solve real problems. I enjoy exploring new technologies, learning by building my own projects, and finding ways to automate and simplify everyday tasks through code.",
+        "about.linkedin": "LinkedIn profile",
+        "about.approach": "My Approach",
+        "approach.1": "Start from a real problem",
+        "approach.2": "Learn by building",
+        "approach.3": "Automate & simplify",
+        "exp.eyebrow": "Career",
+        "exp.title": "Experience",
+        "exp.subtitle": "A track record of building real products, from idea to deployment.",
+        "exp.1.role": "Desktop App Developer — Dagent",
+        "exp.1.period": "2025 — Present",
+        "exp.1.org": "Customer and sales management system",
+        "exp.1.b1": "Developed a cross-platform desktop app with Python, Flet and SQLite.",
+        "exp.1.b2": "Modeled customers, transactions and a product catalog with a modular architecture.",
+        "exp.2.role": "Full-Stack Developer — MiTurno",
+        "exp.2.period": "2025 — Present",
+        "exp.2.org": "Patient and appointment management for public hospitals",
+        "exp.2.b1": "Built role-based access control (JWT + Argon2id) for admins, receptionists, doctors and patients.",
+        "exp.2.b2": "Implemented scheduling, availability checks, cancellations and rescheduling with state history.",
+        "exp.2.b3": "Stack: Vue 3, TypeScript, Tailwind CSS, NestJS, Prisma, PostgreSQL 16, Docker.",
+        "exp.3.role": "Mobile Developer — TAT",
+        "exp.3.period": "2026",
+        "exp.3.org": "Hackathon Nicaragua 2026 · Sustainable tourism app",
+        "exp.3.b1": "Built a React Native app for sustainable tourism in Nicaragua as part of Hackathon Nicaragua 2026.",
+        "exp.4.role": "Automation Developer — Smart Backup",
+        "exp.4.period": "2026 — Present",
+        "exp.4.org": "Python CLI automation · Backup tooling",
+        "exp.4.b1": "Maintained and improved a Python CLI backup tool using rsync.",
+        "exp.4.b2": "Automated incremental backups to simplify routine data protection.",
+        "projects.title": "Projects",
+        "projects.subtitle": "Things I have designed, built and shipped.",
+        "proj.dagent.desc": "Customer and sales management system developed in Python. It allows you to register clients, manage transactions, and store information in a database using a modular architecture.",
+        "proj.tag.database": "Database",
+        "proj.miturno.title": "MyShift",
+        "proj.miturno.desc": "Web application for managing medical appointments and patient registration, designed to optimize care in public hospitals through a modern interface and efficient workflow.",
+        "proj.tag.healthcare": "Healthcare",
+        "proj.portfolio.title": "Personal Portfolio",
+        "proj.portfolio.desc": "Personal portfolio developed to showcase projects, skills, and professional experience with a modern, responsive design optimized for GitHub Pages.",
+        "proj.tag.responsive": "Responsive",
+        "tech.title": "Technologies I use",
+        "tech.subtitle": "The tools and technologies behind my projects.",
+        "tech.languages": "Languages & Frameworks",
+        "tech.tools": "Tools & Design",
+        "tech.environment": "Environment",
+        "contact.title": "Contact",
+        "contact.text": "Have a project or an idea in mind? My inbox is always open — let's talk.",
+        "footer.meta": "© 2025 Edgard Castillo · Built with plain HTML & CSS"
+      },
+      "es": {
+        "meta.title": "Edgard Castillo — Desarrollador de Software Junior y Desarrollo de MVP asistido por IA",
+        "meta.description": "Portafolio de Edgard Castillo — Desarrollador de Software Junior enfocado en desarrollo de MVP asistido por IA. Python, Vue.js, HTML/CSS.",
+        "skip": "Saltar al contenido",
+        "nav.home": "Inicio",
+        "nav.about": "Sobre mí",
+        "nav.experience": "Experiencia",
+        "nav.projects": "Proyectos",
+        "nav.technologies": "Tecnologías",
+        "nav.contact": "Contáctame",
+        "hero.greeting": "Soy Edgard Castillo",
+        "hero.title": "Desarrollador de Software<br />Junior",
+        "hero.desc": "Desarrollo de MVP asistido por IA: creo aplicaciones y herramientas que resuelven problemas concretos, desde la planificación inicial y la implementación hasta los refinamientos que surgen durante el desarrollo.",
+        "about.eyebrow": "Perfil",
+        "about.title": "Sobre mí",
+        "about.lead": "Soy un desarrollador de software junior enfocado en crear aplicaciones y herramientas que resuelvan problemas reales. Disfruto explorar nuevas tecnologías, aprender construyendo mis propios proyectos y encontrar formas de automatizar y simplificar las tareas cotidianas mediante código.",
+        "about.linkedin": "Perfil de LinkedIn",
+        "about.approach": "Mi enfoque",
+        "approach.1": "Partir de un problema real",
+        "approach.2": "Aprender construyendo",
+        "approach.3": "Automatizar y simplificar",
+        "exp.eyebrow": "Trayectoria",
+        "exp.title": "Experiencia",
+        "exp.subtitle": "Una trayectoria construyendo productos reales, desde la idea hasta el despliegue.",
+        "exp.1.role": "Desarrollador de Aplicación de Escritorio — Dagent",
+        "exp.1.period": "2025 — Presente",
+        "exp.1.org": "Sistema de gestión de clientes y ventas",
+        "exp.1.b1": "Desarrollé una aplicación de escritorio multiplataforma con Python, Flet y SQLite.",
+        "exp.1.b2": "Modelé clientes, transacciones y un catálogo de productos con una arquitectura modular.",
+        "exp.2.role": "Desarrollador Full-Stack — MiTurno",
+        "exp.2.period": "2025 — Presente",
+        "exp.2.org": "Gestión de pacientes y citas para hospitales públicos",
+        "exp.2.b1": "Implementé control de acceso basado en roles (JWT + Argon2id) para administradores, recepcionistas, médicos y pacientes.",
+        "exp.2.b2": "Implementé la agenda, la verificación de disponibilidad, las cancelaciones y las reprogramaciones con historial de estados.",
+        "exp.2.b3": "Stack: Vue 3, TypeScript, Tailwind CSS, NestJS, Prisma, PostgreSQL 16, Docker.",
+        "exp.3.role": "Desarrollador Móvil — TAT",
+        "exp.3.period": "2026",
+        "exp.3.org": "Hackathon Nicaragua 2026 · Aplicación de turismo sostenible",
+        "exp.3.b1": "Construí una aplicación en React Native para turismo sostenible en Nicaragua como parte de Hackathon Nicaragua 2026.",
+        "exp.4.role": "Desarrollador de Automatización — Smart Backup",
+        "exp.4.period": "2026 — Presente",
+        "exp.4.org": "Automatización CLI en Python · Herramientas de respaldo",
+        "exp.4.b1": "Mantuve y mejoré una herramienta CLI de respaldos en Python usando rsync.",
+        "exp.4.b2": "Automaticé respaldos incrementales para simplificar la protección rutinaria de datos.",
+        "projects.title": "Proyectos",
+        "projects.subtitle": "Cosas que he diseñado, construido y publicado.",
+        "proj.dagent.desc": "Sistema de gestión de clientes y ventas desarrollado en Python. Permite registrar clientes, gestionar transacciones y almacenar información en una base de datos usando una arquitectura modular.",
+        "proj.tag.database": "Base de datos",
+        "proj.miturno.title": "MiTurno",
+        "proj.miturno.desc": "Aplicación web para gestionar citas médicas y el registro de pacientes, diseñada para optimizar la atención en hospitales públicos mediante una interfaz moderna y un flujo de trabajo eficiente.",
+        "proj.tag.healthcare": "Salud",
+        "proj.portfolio.title": "Portafolio Personal",
+        "proj.portfolio.desc": "Portafolio personal desarrollado para mostrar proyectos, habilidades y experiencia profesional con un diseño moderno y responsivo optimizado para GitHub Pages.",
+        "proj.tag.responsive": "Responsivo",
+        "tech.title": "Tecnologías que uso",
+        "tech.subtitle": "Las herramientas y tecnologías detrás de mis proyectos.",
+        "tech.languages": "Lenguajes y Frameworks",
+        "tech.tools": "Herramientas y Diseño",
+        "tech.environment": "Entorno",
+        "contact.title": "Contacto",
+        "contact.text": "¿Tienes un proyecto o una idea en mente? Mi bandeja de entrada siempre está abierta — hablemos.",
+        "footer.meta": "© 2025 Edgard Castillo · Hecho con HTML y CSS puro"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const t = translations[lang];
+      if (!t) return;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const value = t[el.dataset.i18n];
+        if (value !== undefined) el.innerHTML = value;
+      });
+      const title = document.querySelector('title');
+      if (title && t['meta.title']) title.textContent = t['meta.title'];
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta && t['meta.description']) meta.setAttribute('content', t['meta.description']);
+      document.querySelectorAll('.lang-switch__btn').forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+
+    document.querySelectorAll('.lang-switch__btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    applyLanguage(saved === 'es' ? 'es' : 'en');
   </script>
 
 </body>
